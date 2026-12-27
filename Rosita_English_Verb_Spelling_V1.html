@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rosita | 英文動詞三式串字訓練</title>
+<style>
+:root{--ink:#182940;--muted:#52647b;--blue:#245b9b;--line:#d7e2ef;--pale:#edf4fc;--green:#17643c;--red:#a12d32}*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}main{max-width:900px;margin:auto;padding:24px 16px 48px}header{border-bottom:3px solid var(--blue);padding:8px 0 18px;margin-bottom:20px}h1{font-size:clamp(24px,5vw,36px);line-height:1.2;margin:6px 0}h2{font-size:20px;margin:0 0 12px}p{margin:8px 0}.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:800;color:var(--blue)}.muted,small{color:var(--muted)}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 3px 14px #18365a08}.settings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}label{font-weight:650;display:block}select,input,button{font:inherit}select,input[type=text]{width:100%;background:white;border:1.5px solid #a9bdd3;color:var(--ink);border-radius:9px;padding:11px;min-height:46px}select{margin-top:6px}button{border:1px solid var(--blue);border-radius:9px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer;color:var(--blue);background:white}button.primary{background:var(--blue);color:white}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8cbbef;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:var(--pale);padding:12px;border-radius:10px}.stat b{font-size:26px;display:block;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--muted)}.track{height:9px;border-radius:20px;background:#e2eaf4;overflow:hidden;margin-top:15px}.track>div{height:100%;background:var(--blue);transition:width .2s}.word{font-size:clamp(36px,9vw,64px);line-height:1.1;margin:12px 0;font-weight:800;letter-spacing:-1px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.fields input{font-size:22px;margin-top:6px}.fields input.correct{border-color:#23844a;background:#effaf2}.fields input.wrong{border-color:#bd4045;background:#fff3f3}.feedback{border-left:4px solid var(--blue);padding:12px;background:var(--pale);border-radius:4px;margin-top:16px}.feedback.good{border-color:var(--green);background:#effaf2}.feedback.bad{border-color:var(--red);background:#fff3f3}.feedback strong{display:block;font-size:20px}.hint{font-size:14px;color:var(--muted)}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--pale);font-size:13px}td{font-size:15px}summary{cursor:pointer;font-weight:700;color:var(--blue)}.priority{color:#97540d;font-weight:700;font-size:13px}.hide,[hidden]{display:none!important}footer{font-size:13px;color:var(--muted);padding:10px 0} @media(max-width:600px){main{padding:14px 12px 32px}.panel{padding:15px}.settings{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.stat{padding:8px}.stat b{font-size:21px}.stat span{font-size:12px}th,td{padding:8px 5px}td{font-size:14px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<header><div class="eyebrow">ROSITA · P5 ENGLISH · V1.0</div><h1>動詞三式串字訓練</h1><p class="muted">Base form → Simple past → Past participle (PP)</p><p>唔好睇答案，自己串。錯過嘅字再挑戰，直至全部答啱。</p></header>
+<section class="panel" id="setup"><h2>選擇練習</h2><div class="settings"><label>詞庫<select id="group"><option value="priority">重點易錯動詞</option><option value="irregular">不規則動詞</option><option value="regular">規則動詞</option><option value="speech">Speech Verbs</option><option value="all">全部動詞（不重複）</option></select></label><label>測試形式<select id="mode"><option value="both">同時默 Past + PP</option><option value="past">只默 Past</option><option value="pp">只默 PP</option><option value="mixed">隨機默其中一式</option><option value="base">倒轉默 Base form</option></select></label><label>每輪題數<select id="count"><option value="10">10 題</option><option value="20">20 題</option><option value="all">全部</option></select></label></div><p id="poolInfo" class="hint"></p><div class="actions"><button class="primary" id="start">開始練習</button><button id="openBook">睇完整動詞表</button></div></section>
+<section class="panel" id="quiz" hidden><div class="stats"><div class="stat"><span>題目進度</span><b id="progress">1/10</b></div><div class="stat"><span>完全正確</span><b id="right">0</b></div><div class="stat"><span>待重測</span><b id="wrong">0</b></div></div><div class="track" role="progressbar" aria-label="已完成題目" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar" style="width:0%"></div></div><p class="muted" id="promptLabel" style="margin-top:20px">Base form</p><div class="word" id="word"></div><div class="hint" id="wordHint"></div><form id="answerForm" autocomplete="off"><div class="fields" id="fields"></div><div class="actions"><button class="primary" type="submit" id="check">核對答案</button><button type="button" id="skip">唔識，睇答案</button><button type="button" class="primary" id="next" hidden>下一題</button></div></form><div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div><div class="actions"><button id="quit">結束／返回設定</button></div></section>
+<section class="panel" id="result" hidden><h2 id="resultTitle">本輪完成</h2><div class="stats"><div class="stat"><span>整題得分</span><b id="totalScore"></b></div><div class="stat"><span>串字正確率</span><b id="fieldScore"></b></div><div class="stat"><span>需重測動詞</span><b id="errorCount"></b></div></div><p id="resultMessage"></p><div class="actions"><button class="primary" id="retry">只重測錯題</button><button id="again">再出一輪</button><button id="back">返回設定</button><button id="copy">複製成績及錯題</button></div><p id="copyStatus" class="hint" role="status"></p><div class="scroll" id="reviewWrap"><table><thead><tr><th>動詞</th><th>你的答案</th><th>正確答案</th></tr></thead><tbody id="review"></tbody></table></div></section>
+<details class="panel" id="book"><summary>完整動詞表 · 溫習模式</summary><p class="hint">★ 重點字；有些是個人化延伸詞彙，不等於學校正式默書清單。練習期間會收起此表。</p><label>搜尋動詞<input type="text" id="search" placeholder="例如：caught / wrap / go" autocomplete="off"></label><div class="scroll"><table><thead><tr><th>Base form</th><th>Past</th><th>Past participle</th><th>分類</th></tr></thead><tbody id="bookRows"></tbody></table></div></details>
+<details class="panel"><summary>串字規律及計分方法</summary><p>have / has（作完成式助動詞）＋ PP；did / didn't / could ＋原形；decide to ＋原形。</p><p>wrap → wrapped、study → studied、reply → replied、practise → practised、travel → travelled（英式）。</p><p>be 的 Past 請填齊 was / were；次序不限。其餘答案不計大小寫及首尾空格，但每個字母都要正確。英式英文詞形為本練習標準。</p><p>整題得分：所有要求填寫的詞形都正確才得 1 分。串字正確率按每個答案欄計算。跳過的答案當作錯題。</p></details>
+<footer>根據已整理的 BK、WB、GR、Booklet、作文錯題及精讀筆記製作。Speech Verbs 採用家長提供的詞表（學年版本待確認）。單一 HTML 檔，無需登入或網絡；本輪結果只在目前頁面保留，請複製成績作紀錄。</footer>
+</main><script>
+'use strict';
+const irregular=`be|was / were|been
+become|became|become
+begin|began|begun
+blow|blew|blown
+break|broke|broken
+bring|brought|brought
+buy|bought|bought
+catch|caught|caught
+come|came|come
+do|did|done
+draw|drew|drawn
+drink|drank|drunk
+drive|drove|driven
+eat|ate|eaten
+feed|fed|fed
+fight|fought|fought
+find|found|found
+forget|forgot|forgotten
+get|got|got
+give|gave|given
+go|went|gone
+have|had|had
+hear|heard|heard
+know|knew|known
+leave|left|left
+make|made|made
+meet|met|met
+put|put|put
+read|read|read
+ring|rang|rung
+run|ran|run
+say|said|said
+see|saw|seen
+send|sent|sent
+sing|sang|sung
+sit|sat|sat
+sleep|slept|slept
+speak|spoke|spoken
+spend|spent|spent
+stand|stood|stood
+sting|stung|stung
+sweep|swept|swept
+swim|swam|swum
+take|took|taken
+tell|told|told
+think|thought|thought
+throw|threw|thrown
+wake|woke|woken
+wear|wore|worn
+win|won|won
+write|wrote|written`;
+const regular=`wrap|wrapped
+stop|stopped
+plan|planned
+drop|dropped
+study|studied
+reply|replied
+cry|cried
+tidy|tidied
+carry|carried
+practise|practised
+agree|agreed
+arrive|arrived
+use|used
+travel|travelled
+iron|ironed
+pack|packed
+wash|washed
+brush|brushed
+fold|folded
+clean|cleaned
+pray|prayed
+enjoy|enjoyed
+play|played`;
+const speech=`bellow|bellowed
+yell|yelled
+exclaim|exclaimed
+agree|agreed
+answer|answered
+reply|replied
+explain|explained
+murmur|murmured
+complain|complained
+suggest|suggested`;
+const extra=`whisper|whispered
+shout|shouted
+sigh|sighed
+remind|reminded
+scream|screamed
+promise|promised
+cry|cried
+ask|asked
+say|said|said
+tell|told|told`;
+const priority=new Set('be catch drive give go have run sting take throw write wrap reply practise travel pray study cry tidy forget ring become blow break feed sweep draw exclaim murmur suggest'.split(' '));
+const map=new Map();function add(raw,tag){raw.split('\n').forEach(line=>{const [base,past,pp=past]=line.split('|');if(!map.has(base))map.set(base,{base,past,pp,tags:[]});map.get(base).tags.push(tag)})}add(irregular,'irregular');add(regular,'regular');add(speech,'speech');add(extra,'extra');const verbs=[...map.values()].sort((a,b)=>a.base.localeCompare(b.base));
+const $=id=>document.getElementById(id);const groupNames={priority:'重點易錯動詞',irregular:'不規則動詞',regular:'規則動詞',speech:'Speech Verbs',all:'全部動詞'};const modeNames={both:'Past + PP',past:'Past',pp:'PP',mixed:'隨機一式',base:'Base form'};const labels={base:'Base form 原形',past:'Simple past 過去式',pp:'Past participle 過去分詞'};const tagNames={irregular:'不規則',regular:'規則',speech:'指定主題',extra:'作文延伸'};
+function pool(){const g=$('group').value;return verbs.filter(v=>g==='all'||(g==='priority'?priority.has(v.base):g==='regular'?v.tags.includes('regular')||(!v.tags.includes('irregular')&&(v.tags.includes('speech')||v.tags.includes('extra'))):v.tags.includes(g)))}
+function updatePool(){const n=pool().length;$('poolInfo').textContent=`此詞庫有 ${n} 個動詞。題目次序隨機，同一輪不會重複。`}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let queue=[],records=[],index=0,graded=false,settings=null;
+function question(v,mode){let keys=mode==='both'?['past','pp']:mode==='mixed'?[Math.random()<.5?'past':'pp']:[mode];return {v,keys}}
+function startNew(){settings={group:$('group').value,mode:$('mode').value,count:$('count').value};const p=shuffle(pool());startRound(p.slice(0,settings.count==='all'?p.length:Number(settings.count)).map(v=>question(v,settings.mode)))}
+function startRound(qs){if(!qs.length)return;queue=qs;records=[];index=0;graded=false;$('setup').hidden=true;$('result').hidden=true;$('quiz').hidden=false;$('book').open=false;$('book').hidden=true;renderQuestion();$('quiz').scrollIntoView({block:'start'})}
+function updateStats(){const correct=records.filter(r=>r.ok).length;$('progress').textContent=`${Math.min(index+1,queue.length)}/${queue.length}`;$('right').textContent=correct;$('wrong').textContent=records.length-correct;const pct=100*records.length/queue.length;$('bar').style.width=pct+'%';$('bar').parentElement.setAttribute('aria-valuenow',Math.round(pct))}
+function renderQuestion(){graded=false;const {v,keys}=queue[index];updateStats();const reverse=keys[0]==='base';$('promptLabel').textContent=reverse?'已知 Past / PP，請寫出 Base form':'Base form · 動詞原形';$('word').textContent=reverse?`${v.past} · ${v.pp}`:v.base;$('wordHint').textContent=priority.has(v.base)?'★ 重點易錯／高優先動詞':'';$('fields').replaceChildren();keys.forEach(k=>{const l=document.createElement('label');l.textContent=labels[k];const input=document.createElement('input');input.type='text';input.id='ans-'+k;input.autocomplete='off';input.autocapitalize='none';input.spellcheck=false;input.setAttribute('autocorrect','off');input.setAttribute('enterkeyhint','done');input.placeholder='輸入答案';if(v.base==='be'&&k==='past')input.placeholder='兩個形式，用 / 分隔';l.append(input);$('fields').append(l)});$('feedback').hidden=true;$('check').hidden=false;$('skip').hidden=false;$('next').hidden=true;}
+function norm(s){return s.toLowerCase().trim().replace(/\s+/g,' ')}
+function matches(s,expected){if(expected==='was / were'){const parts=norm(s).split(/\s*(?:\/|,|;|\bor\b|\band\b|\s+)\s*/).filter(Boolean);return parts.length===2&&parts.includes('was')&&parts.includes('were')}return norm(s)===expected}
+function grade(skip){if(graded)return;const q=queue[index];const answers=q.keys.map(k=>{const el=$('ans-'+k);const value=el.value.trim();const ok=!skip&&matches(value,q.v[k]);el.readOnly=true;el.classList.add(ok?'correct':'wrong');return {k,value,expected:q.v[k],ok}});const ok=answers.every(a=>a.ok);records.push({q,answers,ok});graded=true;const f=$('feedback');f.className='feedback '+(ok?'good':'bad');f.replaceChildren();const title=document.createElement('strong');title.textContent=ok?'答啱晒！':skip?'已加入錯題重測':'再留意串字！';f.append(title);answers.forEach(a=>{const p=document.createElement('p');p.textContent=`${labels[a.k]}：${a.ok?'✓':'✗'} ${a.expected}`;f.append(p)});const p=document.createElement('p');p.textContent=`完整三式：${q.v.base} — ${q.v.past} — ${q.v.pp}`;f.append(p);f.hidden=false;$('check').hidden=true;$('skip').hidden=true;$('next').hidden=false;$('next').textContent=index===queue.length-1?'查看成績':'下一題';updateStats();$('next').focus()}
+function next(){if(!graded)return;if(index+1<queue.length){index++;renderQuestion();$('fields').querySelector('input').focus()}else finish()}
+function errors(){return records.filter(r=>!r.ok)}
+function finish(){ $('quiz').hidden=true;$('result').hidden=false;$('book').hidden=false;const wrong=errors(),correct=records.length-wrong.length;const a=records.flatMap(r=>r.answers);const n=a.filter(x=>x.ok).length;$('totalScore').textContent=`${correct}/${records.length}`;$('fieldScore').textContent=`${Math.round(100*n/a.length)}%`;$('errorCount').textContent=wrong.length;$('resultTitle').textContent=wrong.length?'本輪完成 · 重點改善':'本輪完成 · 全部正確！';$('resultMessage').textContent=wrong.length?'先睇清楚正確串法，再按「只重測錯題」。':'今輪全部答啱，下一輪可以挑戰其他動詞或隨機模式。';$('retry').disabled=!wrong.length;$('reviewWrap').hidden=!wrong.length;$('review').replaceChildren();wrong.forEach(r=>{const tr=document.createElement('tr');[r.q.v.base,r.answers.filter(a=>!a.ok).map(a=>`${labels[a.k]}: ${a.value||'（未填）'}`).join('；'),r.answers.filter(a=>!a.ok).map(a=>`${labels[a.k]}: ${a.expected}`).join('；')].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td)});$('review').append(tr)});$('copyStatus').textContent='';$('result').scrollIntoView({block:'start'})}
+function back(){ $('quiz').hidden=true;$('result').hidden=true;$('setup').hidden=false;$('book').hidden=false;$('setup').scrollIntoView({block:'start'})}
+function renderBook(){const term=norm($('search').value);$('bookRows').replaceChildren();verbs.filter(v=>[v.base,v.past,v.pp].some(t=>t.includes(term))).forEach(v=>{const tr=document.createElement('tr');[v.base+(priority.has(v.base)?' ★':''),v.past,v.pp,v.tags.map(t=>tagNames[t]).join('／')].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.append(td)});$('bookRows').append(tr)})}
+function report(){return `Rosita 英文動詞三式串字紀錄\n${groupNames[settings.group]}｜${modeNames[settings.mode]}\n整題：${$('totalScore').textContent}\n串字正確率：${$('fieldScore').textContent}\n錯題：\n${errors().map(r=>r.q.v.base+'：'+r.answers.filter(a=>!a.ok).map(a=>`${labels[a.k]} ${a.value||'未填'} → ${a.expected}`).join('；')).join('\n')||'無'}`}
+$('group').addEventListener('change',updatePool);$('start').onclick=startNew;$('openBook').onclick=()=>{$('book').open=true;$('book').scrollIntoView({block:'start'})};$('answerForm').onsubmit=e=>{e.preventDefault();if(graded)next();else grade(false)};$('skip').onclick=()=>grade(true);$('next').onclick=next;$('quit').onclick=()=>{if(confirm('返回設定會清除今輪未完成的作答，確定嗎？'))back()};$('retry').onclick=()=>{const qs=errors().map(r=>r.q);startRound(shuffle(qs))};$('again').onclick=startNew;$('back').onclick=back;$('search').oninput=renderBook;$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('copyStatus').textContent='已複製成績及錯題。'}catch(e){const t=document.createElement('textarea');t.value=report();t.readOnly=true;t.rows=7;t.style.width='100%';$('copyStatus').replaceChildren(document.createTextNode('此瀏覽器未能自動複製，請長按以下文字複製。'),t);t.select()}};updatePool();renderBook();
+</script></body></html>
